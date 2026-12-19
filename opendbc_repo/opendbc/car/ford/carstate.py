@@ -33,7 +33,6 @@ class CarState(CarStateBase):
       else:
         self.shifter_values = can_define.dv["PowertrainData_10"]["TrnRng_D_Rq"]
 
-    self.brake_lights: bool | None = None
     self.distance_button = 0
     self.dashboard_limit = LimitTracker()
     self.lc_button = 0
