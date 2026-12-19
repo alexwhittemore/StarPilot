@@ -15,6 +15,9 @@ ButtonType = structs.CarState.ButtonEvent.Type
 GearShifter = structs.CarState.GearShifter
 TransmissionType = structs.CarParams.TransmissionType
 
+# The Mach-E sends lamp changes immediately and repeats steady state about once per second.
+LAMP_MAX_AGE_NS = 1_500_000_000
+
 
 class CarState(CarStateBase):
   def __init__(self, CP):
@@ -74,7 +77,7 @@ class CarState(CarStateBase):
     # The BCM reports lamp status independently of pedal, regen and brake requests.
     stamp = cp.ts_nanos["BCM_Lamp_Stat_FD1"]["StopLghtOn_B_Stat"]
     self.brake_lights = (bool(cp.vl["BCM_Lamp_Stat_FD1"]["StopLghtOn_B_Stat"])
-                         if stamp and 0 <= cp.last_nonempty_nanos - stamp <= 300_000_000 else None)
+                         if stamp and 0 <= cp.last_nonempty_nanos - stamp <= LAMP_MAX_AGE_NS else None)
 
     # brake pedal
     ret.brakePressed = cp.vl["EngBrakeData"]["BpedDrvAppl_D_Actl"] == 2

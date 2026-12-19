@@ -27,5 +27,11 @@ def test_bcm_stop_lamp_status(identity, transmission):
   assert sample(100, 0x3C3, 0xfe) is False
   assert sample(200, 0x3C3, 1) is True
   assert sample(300, 0x76, 0) is True  # A separate brake request cannot clear the lamp.
-  assert sample(501, 0x76, 0) is None
-  assert sample(600, 0x3C3, 0) is False
+  # Steady 1 Hz status with a short off/on transition between periodic frames.
+  assert sample(1190, 0x76, 0) is True
+  assert sample(1192, 0x3C3, 1) is True
+  assert sample(1411, 0x3C3, 0) is False
+  assert sample(1601, 0x3C3, 1) is True
+  assert sample(2590, 0x76, 0) is True
+  assert sample(3102, 0x76, 0) is None
+  assert sample(3200, 0x3C3, 0) is False
